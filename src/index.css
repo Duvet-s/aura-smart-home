@@ -1,0 +1,953 @@
+@import 'tailwindcss';
+
+/* ==========================================================================
+   AURA 设计令牌（暖色主题 · iOS 磨砂玻璃）
+   深暖棕黑底色 · 琥珀 #F5A524 → 陶土橙 #E07856 渐变主色 · 暖白文字
+   所有颜色只在 :root 定义一次，@theme 与组件均通过令牌引用。
+   ========================================================================== */
+
+:root {
+  /* —— 底色 —— */
+  --ink: #171009;
+  --ink-raised: #1e150c;
+  --ink-deep: #120b06;
+
+  /* —— 文字 —— */
+  --warm-white: #fff6ea;
+  --warm-gray: #c9b8a6;
+  --warm-muted: #c6b4a1;
+  --warm-faint: #ab9783;
+
+  /* —— 主色 / 强调色（整体暖色偏移，少量清凉色作点缀） —— */
+  --accent-amber: #f5a524;
+  --accent-clay: #e07856;
+  --accent-honey: #ffd08a;
+  --accent-peach: #f2b58c;
+  --accent-terracotta: #c95b3c;
+  --accent-caramel: #c98a3c;
+  --accent-sage: #8fb996;
+  --accent-mist: #9db7c4;
+  --accent-cream: #ecd3b0;
+
+  /* —— 状态色（保持可辨识） —— */
+  --success: #6fd49a;
+  --success-soft: #96e6b8;
+  --warning: #f5a524;
+  --warning-soft: #ffd08a;
+  --danger: #f07167;
+  --danger-soft: #f9a39a;
+
+  /* —— 彩色小标签文字色：比对应强调色更亮，保证在着色胶囊/小标签上对比度达标 —— */
+  --tag-amber: #ffe6b8;
+  --tag-clay: #ffc4ad;
+  --tag-terracotta: #f6b096;
+  --tag-sage: #c2e4c8;
+  --tag-mist: #cfe0e8;
+  --tag-success: #c9f6dc;
+  --tag-danger: #ffd8d2;
+  --tag-warm: #dccbba;
+
+  /* —— RGB 三元组：供 rgba(var(--rgb-*), α) 与数据层拼接使用 —— */
+  --rgb-ink: 23, 16, 9;
+  --rgb-ink-raised: 30, 21, 12;
+  --rgb-ink-deep: 18, 11, 6;
+  --rgb-warm-white: 255, 246, 234;
+  --rgb-warm-gray: 201, 184, 166;
+  --rgb-warm-muted: 198, 180, 161;
+  --rgb-accent-amber: 245, 165, 36;
+  --rgb-accent-clay: 224, 120, 86;
+  --rgb-accent-honey: 255, 208, 138;
+  --rgb-accent-peach: 242, 181, 140;
+  --rgb-accent-terracotta: 201, 91, 60;
+  --rgb-accent-sage: 143, 185, 150;
+  --rgb-accent-mist: 157, 183, 196;
+  --rgb-success: 111, 212, 154;
+  --rgb-danger: 240, 113, 103;
+  --rgb-warning: 245, 165, 36;
+
+  /* —— iOS 磨砂玻璃材质 —— */
+  --glass-bg: rgba(255, 244, 230, 0.08);
+  --glass-bg-raised: rgba(255, 244, 230, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-border-raised: rgba(255, 255, 255, 0.16);
+  --glass-highlight: rgba(255, 255, 255, 0.18);
+  --glass-highlight-raised: rgba(255, 255, 255, 0.2);
+  --glass-blur: 24px;
+  --glass-blur-raised: 28px;
+  --glass-blur-overlay: 36px;
+  --glass-sat: 160%;
+  --glass-sat-overlay: 170%;
+  /* 玻璃内部暖色压暗层：保证背景再亮时文字对比度依然达标（与背景自动暗化配合） */
+  --glass-tint: linear-gradient(180deg, rgba(23, 16, 9, 0.3) 0%, rgba(23, 16, 9, 0.46) 100%);
+  --glass-tint-raised: linear-gradient(180deg, rgba(23, 16, 9, 0.28) 0%, rgba(23, 16, 9, 0.44) 100%);
+  --glass-tint-overlay: linear-gradient(180deg, rgba(32, 22, 13, 0.72) 0%, rgba(23, 16, 9, 0.84) 100%);
+  --glass-shadow:
+    0 24px 56px -32px rgba(0, 0, 0, 0.62),
+    0 8px 22px -16px rgba(0, 0, 0, 0.38);
+  --glass-shadow-raised: 0 16px 40px -28px rgba(0, 0, 0, 0.6);
+  --glass-shadow-overlay: 0 40px 100px -28px rgba(0, 0, 0, 0.72);
+  /* 极细噪点纹理（grayscale feTurbulence，低透明度），避免大面积磨砂出现色带 */
+  --glass-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0.11'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  /* —— 监控模拟画面暖色调色板 —— */
+  --cam-bg: #140c07;
+  --cam-bg-a: #2f1e10;
+  --cam-bg-b: #22150b;
+  --cam-bg-c: #150d07;
+  --cam-line: #f5c98a;
+  --cam-line-strong: #ffe2b8;
+  --cam-line-dim: #b08a5a;
+  --cam-accent: #f2b58c;
+  --cam-accent-2: #e07856;
+  --rgb-cam-glow: 245, 201, 138;
+  --rgb-cam-accent: 242, 181, 140;
+}
+
+@theme {
+  /* 语义色 → 引用 :root 原始令牌，保证单一来源 */
+  --color-ink: var(--ink);
+  --color-ink-raised: var(--ink-raised);
+  --color-ink-deep: var(--ink-deep);
+  --color-accent-amber: var(--accent-amber);
+  --color-accent-clay: var(--accent-clay);
+  --color-accent-honey: var(--accent-honey);
+  --color-accent-peach: var(--accent-peach);
+  --color-accent-terracotta: var(--accent-terracotta);
+  --color-accent-caramel: var(--accent-caramel);
+  --color-accent-sage: var(--accent-sage);
+  --color-accent-mist: var(--accent-mist);
+  /* 旧主色名保留为暖色别名，避免残留类名失效 */
+  --color-accent-cyan: var(--accent-amber);
+  --color-accent-indigo: var(--accent-clay);
+  --color-accent-violet: var(--accent-terracotta);
+  --color-accent-emerald: var(--success);
+  --color-accent-orange: var(--accent-clay);
+  --color-accent-rose: var(--danger);
+
+  /* —— 覆盖 Tailwind 默认调色板 → 暖色系 —— */
+  --color-white: var(--warm-white);
+  --color-black: #0b0704;
+
+  --color-slate-50: #fdf8f1;
+  --color-slate-100: #fff6ea;
+  --color-slate-200: #f0e2d0;
+  --color-slate-300: #e8dac9;
+  --color-slate-400: #dccdbb;
+  --color-slate-500: #cbbaa7;
+  --color-slate-600: #bcaa97;
+  --color-slate-700: #a5927e;
+  --color-slate-800: #4a3c30;
+  --color-slate-900: #2c221a;
+  --color-slate-950: #1b130c;
+
+  --color-cyan-100: #fff3df;
+  --color-cyan-200: #ffe4bd;
+  --color-cyan-300: #ffd08a;
+  --color-cyan-400: #f5a524;
+  --color-cyan-500: #e07856;
+  --color-cyan-600: #c95b3c;
+
+  --color-sky-100: #e6eff3;
+  --color-sky-200: #c7d8e0;
+  --color-sky-300: #b5cbd5;
+  --color-sky-400: #9db7c4;
+  --color-sky-500: #7f9dab;
+
+  --color-indigo-200: #f9d9c2;
+  --color-indigo-300: #f2b58c;
+  --color-indigo-400: #e07856;
+  --color-indigo-500: #c95b3c;
+
+  --color-violet-200: #f6cdb8;
+  --color-violet-300: #e9a184;
+  --color-violet-400: #e07856;
+  --color-violet-500: #c95b3c;
+
+  --color-purple-300: #e9a184;
+  --color-purple-400: #e07856;
+  --color-purple-500: #c95b3c;
+
+  --color-orange-200: #fbd3ba;
+  --color-orange-300: #f8b48e;
+  --color-orange-400: #e07856;
+  --color-orange-500: #c95b3c;
+
+  --color-amber-50: #fff8ec;
+  --color-amber-100: #fff1d8;
+  --color-amber-200: #ffe2b8;
+  --color-amber-300: #ffd08a;
+  --color-amber-400: #f5a524;
+  --color-amber-500: #e5921f;
+  --color-amber-600: #c97a1a;
+
+  --color-yellow-100: #fff1d8;
+  --color-yellow-200: #ffe2b8;
+  --color-yellow-300: #ffd08a;
+  --color-yellow-400: #f5a524;
+  --color-yellow-500: #e5921f;
+
+  --color-emerald-100: #d9f5e6;
+  --color-emerald-200: #b6ebd0;
+  --color-emerald-300: #96e6b8;
+  --color-emerald-400: #6fd49a;
+  --color-emerald-500: #4fbf7e;
+  --color-emerald-600: #3a9e66;
+
+  --color-green-300: #96e6b8;
+  --color-green-400: #6fd49a;
+  --color-green-500: #4fbf7e;
+
+  --color-teal-200: #ffe4bd;
+  --color-teal-300: #ffd08a;
+  --color-teal-400: #f5a524;
+
+  --color-rose-200: #ffd8d2;
+  --color-rose-300: #ffb3a9;
+  --color-rose-400: #f07167;
+  --color-rose-500: #e05a50;
+
+  --color-red-100: #ffe0dc;
+  --color-red-200: #ffd8d2;
+  --color-red-300: #f79b92;
+  --color-red-400: #f07167;
+  --color-red-500: #e05a50;
+  --color-red-600: #c74a41;
+
+  /* 字体：Inter 优先，回退到系统字体；数字使用等宽字体 */
+  --font-sans:
+    'Inter', 'Inter var', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+  --font-mono:
+    'JetBrains Mono', 'SF Mono', ui-monospace, 'Cascadia Code', 'Roboto Mono', Menlo, Consolas,
+    monospace;
+
+  /* 圆角 */
+  --radius-card: 20px;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+    /* 滚动条统一为暖色细滚动条（Firefox 与 Chromium 121+ 标准属性） */
+    scrollbar-width: thin;
+    scrollbar-color: rgba(var(--rgb-warm-gray), 0.28) transparent;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--ink);
+    color: var(--warm-white);
+    font-family: var(--font-sans);
+    font-feature-settings: 'cv11', 'ss01';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  button {
+    font: inherit;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: rgba(var(--rgb-accent-amber), 0.32);
+    color: var(--warm-white);
+  }
+
+  /* 主题一致的焦点环：琥珀色描边 + 外扩 2px，键盘聚焦清晰可见；不做过渡，按下 Tab 立即呈现 */
+  :focus-visible {
+    outline: 2px solid rgba(var(--rgb-accent-amber), 0.92);
+    outline-offset: 2px;
+    transition: none !important;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(var(--rgb-warm-gray), 0.26);
+    border: 2px solid transparent;
+    border-radius: 999px;
+    background-clip: padding-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(var(--rgb-warm-gray), 0.42);
+    background-clip: padding-box;
+  }
+
+  ::-webkit-scrollbar-thumb:active {
+    background: rgba(var(--rgb-accent-amber), 0.6);
+    background-clip: padding-box;
+  }
+
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+}
+
+/* ==========================================================================
+   通用材质 · iOS 磨砂玻璃
+   基础：blur(24px) saturate(160%) + 暖白 8% 半透明 + 0.14 边框 + 顶部内高光
+   层级：glass（卡片）→ glass-raised（顶部栏/侧边栏）→ glass-overlay（抽屉/弹窗）
+        层级越高不透明度略高、模糊略强。
+   ========================================================================== */
+
+.text-gradient {
+  background: linear-gradient(120deg, var(--accent-honey) 0%, var(--accent-amber) 52%, var(--accent-clay) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glass {
+  --_glass-bg: var(--glass-bg);
+  --_glass-tint: var(--glass-tint);
+  --_glass-blur: var(--glass-blur);
+  --_glass-sat: var(--glass-sat);
+  --_glass-border: var(--glass-border);
+  --_glass-highlight: var(--glass-highlight);
+  --_glass-shadow: var(--glass-shadow);
+  position: relative;
+  border-radius: var(--_glass-radius, 20px);
+  border: 1px solid var(--_glass-border);
+  background-color: var(--_glass-bg);
+  background-image: var(--_glass-tint), var(--glass-noise);
+  -webkit-backdrop-filter: blur(var(--_glass-blur)) saturate(var(--_glass-sat));
+  backdrop-filter: blur(var(--_glass-blur)) saturate(var(--_glass-sat));
+  box-shadow:
+    inset 0 1px 0 0 var(--_glass-highlight),
+    var(--_glass-shadow);
+}
+
+/* 高层级玻璃：顶部栏、侧边栏（需与 .glass 搭配） */
+.glass-raised {
+  --_glass-bg: var(--glass-bg-raised);
+  --_glass-tint: var(--glass-tint-raised);
+  --_glass-blur: var(--glass-blur-raised);
+  --_glass-border: var(--glass-border-raised);
+  --_glass-highlight: var(--glass-highlight-raised);
+  --_glass-shadow: var(--glass-shadow-raised);
+}
+
+/* 悬浮层玻璃：抽屉、弹窗、设置面板（透明度更低、模糊更强） */
+.glass-overlay {
+  border: 1px solid var(--glass-border-raised);
+  background-color: rgba(255, 244, 230, 0.06);
+  background-image: var(--glass-tint-overlay), var(--glass-noise);
+  -webkit-backdrop-filter: blur(var(--glass-blur-overlay)) saturate(var(--glass-sat-overlay));
+  backdrop-filter: blur(var(--glass-blur-overlay)) saturate(var(--glass-sat-overlay));
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-highlight-raised),
+    var(--glass-shadow-overlay);
+}
+
+/* 顶部栏专用：与磨砂玻璃同材质但无圆角，仅保留底部边界 */
+.glass-bar {
+  background-color: var(--glass-bg-raised);
+  background-image: var(--glass-tint-raised), var(--glass-noise);
+  -webkit-backdrop-filter: blur(var(--glass-blur-raised)) saturate(var(--glass-sat));
+  backdrop-filter: blur(var(--glass-blur-raised)) saturate(var(--glass-sat));
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 0 var(--glass-highlight-raised);
+}
+
+.glass-chip {
+  border: 1px solid var(--glass-border);
+  background-color: var(--glass-bg);
+  background-image: var(--glass-tint), var(--glass-noise);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-highlight),
+    0 12px 28px -20px rgba(0, 0, 0, 0.55);
+}
+
+/* 带强调色光晕的玻璃卡（状态概览卡） */
+.glass-glow {
+  --glow-rgb: var(--rgb-accent-amber);
+  overflow: hidden;
+}
+
+.glass-glow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(120% 95% at 100% 0%, rgba(var(--glow-rgb), 0.17) 0%, transparent 58%);
+}
+
+/* ==========================================================================
+   设备卡片：关闭时克制，开启时透出对应设备的强调色光晕
+   ========================================================================== */
+
+.device-card {
+  --glow-rgb: var(--rgb-accent-amber);
+  border-radius: 20px;
+  border: 1px solid var(--glass-border);
+  background-color: var(--glass-bg);
+  background-image: var(--glass-tint), var(--glass-noise);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-highlight),
+    0 24px 52px -34px rgba(0, 0, 0, 0.66);
+  transition:
+    border-color 0.45s ease,
+    box-shadow 0.45s ease,
+    background-color 0.45s ease;
+}
+
+.device-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 85% at 100% 0%, rgba(var(--glow-rgb), 0.2) 0%, transparent 55%),
+    radial-gradient(90% 70% at 0% 100%, rgba(var(--glow-rgb), 0.065) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.device-card[data-active='true'] {
+  border-color: rgba(var(--glow-rgb), 0.32);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.2),
+    0 0 0 1px rgba(var(--glow-rgb), 0.06),
+    0 24px 56px -28px rgba(var(--glow-rgb), 0.5);
+}
+
+.device-card[data-active='true']::before {
+  opacity: 1;
+  animation: glow-breathe 4.8s ease-in-out infinite;
+}
+
+/* 需关注状态（如门锁已解锁）：保留琥珀色提示，但弱于正常开启态 */
+.device-card[data-attention='true'] {
+  border-color: rgba(var(--glow-rgb), 0.3);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.18),
+    0 20px 50px -30px rgba(var(--glow-rgb), 0.5);
+}
+
+.device-card[data-attention='true']::before {
+  opacity: 0.6;
+}
+
+@keyframes glow-breathe {
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   场景卡片
+   ========================================================================== */
+
+.scene-tile {
+  --scene-rgb: var(--rgb-accent-amber);
+  border: 1px solid var(--glass-border);
+  background-color: var(--glass-bg);
+  background-image: var(--glass-tint), var(--glass-noise);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-highlight),
+    0 22px 44px -32px rgba(0, 0, 0, 0.66);
+  transition:
+    border-color 0.35s ease,
+    background-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.scene-tile:hover {
+  border-color: rgba(var(--scene-rgb), 0.34);
+  background-image:
+    linear-gradient(180deg, rgba(var(--scene-rgb), 0.1) 0%, rgba(255, 244, 230, 0.03) 100%),
+    var(--glass-noise);
+}
+
+.scene-tile[data-active='true'] {
+  border-color: rgba(var(--scene-rgb), 0.52);
+  background-image:
+    linear-gradient(160deg, rgba(var(--scene-rgb), 0.2) 0%, rgba(255, 244, 230, 0.035) 62%),
+    var(--glass-noise);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
+    0 22px 48px -26px rgba(var(--scene-rgb), 0.62);
+}
+
+/* ==========================================================================
+   迷你状态指示点
+   ========================================================================== */
+
+.live-dot {
+  position: relative;
+  display: inline-flex;
+  width: 6px;
+  height: 6px;
+  color: currentColor;
+}
+
+.live-dot::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: currentColor;
+  box-shadow: 0 0 10px currentColor;
+}
+
+.live-dot::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  opacity: 0;
+  animation: ping-soft 2.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes ping-soft {
+  0% {
+    transform: scale(0.55);
+    opacity: 0.75;
+  }
+  70%,
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   自定义滑杆
+   ========================================================================== */
+
+/* 注册 --fill 以便场景切换时轨道填充可以平滑过渡 */
+@property --fill {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 50%;
+}
+
+.aura-range {
+  --fill: 50%;
+  --range-accent: var(--accent-amber);
+  --range-accent-2: var(--accent-clay);
+  --range-glow: var(--rgb-accent-amber);
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 24px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: pan-y;
+  transition: --fill 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 拖动过程中不插值，保证滑杆跟手 */
+.aura-range:active {
+  transition: --fill 0s linear;
+}
+
+.aura-range:disabled {
+  cursor: not-allowed;
+}
+
+.aura-range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    var(--range-accent) 0%,
+    var(--range-accent-2) var(--fill),
+    rgba(255, 246, 234, 0.12) var(--fill),
+    rgba(255, 246, 234, 0.12) 100%
+  );
+  transition: filter 0.18s ease;
+}
+
+.aura-range:hover:not(:disabled)::-webkit-slider-runnable-track {
+  filter: brightness(1.1);
+}
+
+.aura-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -5px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--warm-white);
+  box-shadow:
+    0 0 0 3px rgba(var(--range-glow), 0.24),
+    0 0 16px rgba(var(--range-glow), 0.65),
+    0 2px 6px rgba(0, 0, 0, 0.45);
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.aura-range:hover:not(:disabled)::-webkit-slider-thumb {
+  transform: scale(1.1);
+}
+
+.aura-range:active:not(:disabled)::-webkit-slider-thumb {
+  transform: scale(1.22);
+}
+
+.aura-range:focus-visible {
+  outline: 2px solid rgba(var(--rgb-accent-amber), 0.72);
+  outline-offset: 2px;
+  border-radius: 999px;
+}
+
+.aura-range:focus-visible::-webkit-slider-thumb {
+  box-shadow:
+    0 0 0 4px rgba(var(--range-glow), 0.42),
+    0 0 18px rgba(var(--range-glow), 0.8);
+}
+
+.aura-range::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 246, 234, 0.12);
+}
+
+.aura-range::-moz-range-progress {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--range-accent), var(--range-accent-2));
+}
+
+.aura-range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--warm-white);
+  box-shadow:
+    0 0 0 3px rgba(var(--range-glow), 0.24),
+    0 0 16px rgba(var(--range-glow), 0.65),
+    0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+.aura-range:focus-visible::-moz-range-thumb {
+  box-shadow:
+    0 0 0 4px rgba(var(--range-glow), 0.42),
+    0 0 18px rgba(var(--range-glow), 0.8);
+}
+
+.aura-range:disabled::-webkit-slider-runnable-track {
+  background: linear-gradient(
+    90deg,
+    rgba(var(--range-glow), 0.42) 0%,
+    rgba(var(--range-glow), 0.42) var(--fill),
+    rgba(255, 246, 234, 0.09) var(--fill),
+    rgba(255, 246, 234, 0.09) 100%
+  );
+}
+
+.aura-range:disabled::-webkit-slider-thumb {
+  background: var(--warm-muted);
+  box-shadow: none;
+}
+
+.aura-range:disabled::-moz-range-progress {
+  background: rgba(var(--range-glow), 0.42);
+}
+
+.aura-range:disabled::-moz-range-thumb {
+  background: var(--warm-muted);
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   安防 · 模拟监控画面（纯 CSS / SVG，无真实视频与外部图片）
+   ========================================================================== */
+
+.cam-tile {
+  transition:
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    transform 0.35s ease;
+}
+
+.cam-tile:hover {
+  transform: translateY(-2px);
+  border-color: rgba(var(--rgb-success), 0.38);
+  box-shadow: 0 24px 54px -28px rgba(var(--rgb-success), 0.5);
+}
+
+.cam-tile[data-cam-armed='true'] {
+  border-color: rgba(var(--rgb-accent-amber), 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 0 0 1px rgba(var(--rgb-accent-amber), 0.12),
+    0 22px 54px -26px rgba(var(--rgb-accent-amber), 0.5);
+}
+
+.cam-tile[data-cam-armed='true']:hover {
+  border-color: rgba(var(--rgb-accent-amber), 0.72);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 0 0 1px rgba(var(--rgb-accent-amber), 0.2),
+    0 26px 60px -24px rgba(var(--rgb-accent-amber), 0.62);
+}
+
+.cam-vignette {
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 42%, rgba(var(--rgb-ink-deep), 0.82) 100%);
+}
+
+.cam-light {
+  pointer-events: none;
+  position: absolute;
+  top: -30%;
+  left: 0;
+  width: 55%;
+  height: 160%;
+  background: radial-gradient(closest-side, rgba(var(--rgb-cam-glow), 0.2), transparent 72%);
+  filter: blur(6px);
+  mix-blend-mode: screen;
+  animation: cam-light-drift 11s ease-in-out infinite alternate;
+}
+
+@keyframes cam-light-drift {
+  0% {
+    transform: translateX(-30%) scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateX(160%) scale(1.15);
+    opacity: 1;
+  }
+}
+
+.cam-noise {
+  pointer-events: none;
+  opacity: 0.16;
+  mix-blend-mode: screen;
+  background-image:
+    radial-gradient(rgba(var(--rgb-cam-glow), 0.6) 0.5px, transparent 0.6px),
+    radial-gradient(rgba(var(--rgb-cam-glow), 0.35) 0.5px, transparent 0.6px);
+  background-size:
+    3px 3px,
+    5px 5px;
+  background-position:
+    0 0,
+    2px 1px;
+  animation: cam-grain 0.42s steps(1) infinite;
+}
+
+@keyframes cam-grain {
+  0% {
+    background-position:
+      0 0,
+      2px 1px;
+  }
+  25% {
+    background-position:
+      -2px 1px,
+      -1px 3px;
+  }
+  50% {
+    background-position:
+      1px -2px,
+      3px -1px;
+  }
+  75% {
+    background-position:
+      -1px -1px,
+      1px 2px;
+  }
+  100% {
+    background-position:
+      2px 1px,
+      -2px -1px;
+  }
+}
+
+.cam-scanlines {
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    180deg,
+    rgba(255, 246, 234, 0.045) 0px,
+    rgba(255, 246, 234, 0.045) 1px,
+    transparent 1px,
+    transparent 3px,
+    rgba(0, 0, 0, 0.18) 3px,
+    rgba(0, 0, 0, 0.18) 4px
+  );
+}
+
+.cam-scanband {
+  pointer-events: none;
+  top: 0;
+  height: 22%;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(var(--rgb-cam-glow), 0.08) 40%,
+    rgba(var(--rgb-cam-glow), 0.18) 50%,
+    rgba(var(--rgb-cam-glow), 0.08) 60%,
+    transparent 100%
+  );
+  animation: cam-sweep 5.6s linear infinite;
+}
+
+@keyframes cam-sweep {
+  0% {
+    transform: translateY(-130%);
+  }
+  100% {
+    transform: translateY(500%);
+  }
+}
+
+.cam-blink {
+  animation: cam-blink 1.2s steps(1) infinite;
+}
+
+@keyframes cam-blink {
+  0%,
+  55% {
+    opacity: 1;
+  }
+  56%,
+  100% {
+    opacity: 0.15;
+  }
+}
+
+.cam-armed-frame {
+  animation: cam-armed-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes cam-armed-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   杂项
+   ========================================================================== */
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+@keyframes drift-slow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(2%, 3%, 0) scale(1.06);
+  }
+}
+
+.drift-slow {
+  animation: drift-slow 22s ease-in-out infinite;
+}
+
+.drift-slower {
+  animation: drift-slow 30s ease-in-out infinite reverse;
+}
+
+/* 侧边栏中部氛围装饰：仅在窗口足够高时出现，避免小屏挤压 */
+.sidebar-ambient {
+  display: none;
+}
+
+@media (min-height: 860px) {
+  .sidebar-ambient {
+    display: flex;
+  }
+}
+
+@keyframes aura-ripple {
+  0% {
+    transform: scale(0.72);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.28);
+    opacity: 0;
+  }
+}
+
+.aura-ripple {
+  animation: aura-ripple 4.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drift-slow,
+  .drift-slower,
+  .aura-ripple,
+  .device-card[data-active='true']::before,
+  .live-dot::after,
+  .cam-noise,
+  .cam-scanband,
+  .cam-light,
+  .cam-blink,
+  .cam-armed-frame {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animate-ping,
+  .animate-pulse,
+  .cam-blink {
+    animation: none;
+  }
+}
